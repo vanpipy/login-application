@@ -336,31 +336,34 @@ docker-compose -f docker/docker-compose.yml up -d
 ### 常用命令
 
 ```bash
-# 启动服务
-docker-compose -f docker/docker-compose.yml up -d
+# 进入 docker 目录
+cd docker
+
+# 启动服务 (Mock 模式)
+docker-compose up -d
 
 # 查看容器状态
-docker-compose -f docker/docker-compose.yml ps
+docker-compose ps
 
 # 查看日志
-docker-compose -f docker/docker-compose.yml logs -f
+docker-compose logs -f
 
 # 查看特定服务日志
-docker-compose -f docker/docker-compose.yml logs -f client
-docker-compose -f docker/docker-compose.yml logs -f server
+docker-compose logs -f client
+docker-compose logs -f server
 
 # 重新构建
-docker-compose -f docker/docker-compose.yml build --no-cache
+docker-compose build --no-cache
 
 # 进入容器调试
 docker exec -it phone-login-client sh
 docker exec -it phone-login-server sh
 
 # 停止服务
-docker-compose -f docker/docker-compose.yml down
+docker-compose down
 
 # 生产模式 (Real API)
-docker-compose -f docker/docker-compose.dev.yml up -d
+docker-compose -f docker-compose.dev.yml up -d
 ```
 
 ### 环境要求

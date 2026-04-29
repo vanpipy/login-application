@@ -308,21 +308,24 @@ bun run build --filter login-server
 A: 使用 Docker Compose：
 
 ```bash
-# 开发模式 (Mock API)
-docker-compose -f docker/docker-compose.yml up -d
+# 进入 docker 目录
+cd docker
 
-# 生产模式 (Real API)
-docker-compose -f docker/docker-compose.dev.yml up -d
+# 启动服务 (Mock 模式)
+docker-compose up -d
 
 # 查看状态
-docker-compose -f docker/docker-compose.yml ps
+docker-compose ps
 
 # 查看日志
-docker-compose -f docker/docker-compose.yml logs -f client
-docker-compose -f docker/docker-compose.yml logs -f server
+docker-compose logs -f client
+docker-compose logs -f server
 
 # 停止
-docker-compose -f docker/docker-compose.yml down
+docker-compose down
+
+# 生产模式 (Real API)
+docker-compose -f docker-compose.dev.yml up -d
 ```
 
 ### Q: 如何进入 Docker 容器调试？
@@ -344,6 +347,7 @@ docker exec -it phone-login-server sh
 | 2026-04-29 | 1.1.0 | 添加 E2E 测试 |
 | 2026-04-29 | 1.2.0 | 更新为 AGENTS.md 标准格式 |
 | 2026-04-29 | 1.3.0 | 添加 Docker 部署配置 |
+| 2026-04-29 | 1.4.0 | 修复 Docker 构建问题，完善部署文档 |
 
 ---
 
