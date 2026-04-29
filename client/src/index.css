@@ -1,0 +1,368 @@
+/* 基础样式 */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  font-size: 16px;
+  line-height: 1.5;
+  color: #333;
+  background-color: #f5f5f5;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* App 容器 */
+.app {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+}
+
+.app.loading {
+  flex-direction: column;
+}
+
+.spinner {
+  width: 40px;
+  height: 40px;
+  border: 3px solid #f3f3f3;
+  border-top: 3px solid #007aff;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+  margin-bottom: 16px;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+/* 登录页面 */
+.login-page {
+  width: 100%;
+  max-width: 400px;
+  background: white;
+  border-radius: 16px;
+  padding: 32px 24px;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.1);
+}
+
+.login-title {
+  font-size: 24px;
+  font-weight: 600;
+  text-align: center;
+  margin-bottom: 32px;
+  color: #1a1a1a;
+}
+
+.form-group {
+  margin-bottom: 24px;
+}
+
+.form-label {
+  display: block;
+  font-size: 14px;
+  color: #666;
+  margin-bottom: 8px;
+}
+
+/* 手机号输入 */
+.phone-input-container {
+  width: 100%;
+}
+
+.phone-input-wrapper {
+  display: flex;
+  align-items: center;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  overflow: hidden;
+  transition: border-color 0.2s;
+}
+
+.phone-input-wrapper:focus-within {
+  border-color: #007aff;
+}
+
+.phone-input-wrapper.error {
+  border-color: #ff3b30;
+}
+
+.phone-input-wrapper.disabled {
+  background-color: #f5f5f5;
+}
+
+.phone-prefix {
+  padding: 12px 16px;
+  background: #f5f5f5;
+  color: #666;
+  font-size: 16px;
+  border-right: 1px solid #ddd;
+}
+
+.phone-input {
+  flex: 1;
+  border: none;
+  padding: 12px 16px;
+  font-size: 16px;
+  outline: none;
+  width: 100%;
+}
+
+.error-message {
+  color: #ff3b30;
+  font-size: 12px;
+  margin-top: 8px;
+}
+
+.countdown-error {
+  color: #ff3b30;
+  font-size: 12px;
+  margin-top: 8px;
+  text-align: center;
+}
+
+/* 验证码输入行 */
+.code-input-row {
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+  width: 100%;
+}
+
+/* 验证码输入框 */
+.verify-code-input {
+  display: flex;
+  gap: 6px;
+  flex: 1;
+  min-width: 0;
+}
+
+.verify-code-input__cell {
+  flex: 1;
+  min-width: 0;
+  width: 100%;
+  max-width: 42px;
+  height: 48px;
+  text-align: center;
+  font-size: 18px;
+  font-weight: 600;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  outline: none;
+  transition: border-color 0.2s;
+  padding: 0;
+}
+
+.verify-code-input__cell:focus {
+  border-color: #007aff;
+}
+
+.verify-code-input__cell:disabled {
+  background: #f5f5f5;
+  color: #999;
+}
+
+/* 发送验证码按钮 */
+.countdown-button-container {
+  flex-shrink: 0;
+}
+
+.countdown-button {
+  width: 96px;
+  min-width: 80px;
+  max-width: 96px;
+  padding: 12px 4px;
+  font-size: 12px;
+  color: #007aff;
+  background: white;
+  border: 1px solid #007aff;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.2s;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.countdown-button:hover:not(.disabled) {
+  background: #e6f2ff;
+}
+
+.countdown-button.disabled {
+  color: #999;
+  border-color: #ddd;
+  cursor: not-allowed;
+}
+
+/* 登录按钮 */
+.login-button {
+  width: 100%;
+  padding: 14px;
+  font-size: 16px;
+  font-weight: 600;
+  color: white;
+  background: #007aff;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.2s;
+  margin-top: 8px;
+}
+
+.login-button:hover:not(:disabled) {
+  background: #0056cc;
+}
+
+.login-button:disabled {
+  background: #ccc;
+  cursor: not-allowed;
+}
+
+/* 模态框 */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  z-index: 1000;
+}
+
+.modal-content {
+  background: white;
+  border-radius: 16px;
+  padding: 24px;
+  width: 100%;
+  max-width: 320px;
+  text-align: center;
+}
+
+.modal-content h3 {
+  font-size: 18px;
+  margin-bottom: 16px;
+}
+
+.modal-content p {
+  color: #666;
+  margin-bottom: 24px;
+}
+
+.modal-buttons {
+  display: flex;
+  gap: 12px;
+}
+
+.modal-buttons button {
+  flex: 1;
+  padding: 12px;
+  border-radius: 8px;
+  border: 1px solid #ddd;
+  background: white;
+  cursor: pointer;
+}
+
+.modal-buttons button.primary {
+  background: #007aff;
+  color: white;
+  border-color: #007aff;
+}
+
+/* 首页 */
+.home-page {
+  width: 100%;
+  max-width: 400px;
+  background: white;
+  border-radius: 16px;
+  padding: 32px 24px;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.1);
+}
+
+.welcome-section {
+  text-align: center;
+  margin-bottom: 32px;
+}
+
+.welcome-section h1 {
+  font-size: 28px;
+  margin-bottom: 8px;
+}
+
+.welcome-message {
+  color: #666;
+  font-size: 16px;
+}
+
+.user-phone {
+  color: #007aff;
+  font-size: 14px;
+  margin-top: 8px;
+}
+
+.user-info {
+  background: #f5f5f5;
+  border-radius: 12px;
+  padding: 20px;
+  margin-bottom: 24px;
+}
+
+.user-info h2 {
+  font-size: 16px;
+  margin-bottom: 12px;
+}
+
+.logout-button {
+  width: 100%;
+  padding: 14px;
+  font-size: 16px;
+  color: #ff3b30;
+  background: white;
+  border: 1px solid #ff3b30;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.logout-button:hover {
+  background: #fff0f0;
+}
+
+/* 响应式 */
+@media (max-width: 480px) {
+  .login-page, .home-page {
+    padding: 24px 16px;
+  }
+
+  .code-input-row {
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .countdown-button {
+    width: 100%;
+    max-width: 100%;
+    padding: 14px 16px;
+    font-size: 14px;
+  }
+
+  .verify-code-input {
+    justify-content: center;
+  }
+
+  .verify-code-input__cell {
+    max-width: 48px;
+    height: 52px;
+    font-size: 20px;
+  }
+}
