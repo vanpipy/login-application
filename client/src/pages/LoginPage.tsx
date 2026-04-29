@@ -24,20 +24,23 @@ export function LoginPage({ onLoginSuccess }: LoginPageProps) {
     }
   }, [])
 
-  // 计算手机号是否可以发送验证码
+  // 手机号格式是否正确
+  const isPhoneFormatValid = useMemo(() => validatePhone(phone), [phone])
+  
+  // 是否可以发送验证码 (格式 + 白名单)
   const phoneValidation = useMemo(() => canSendCode(phone), [phone])
-  const isPhoneValid = phoneValidation.valid
+  const canSend = phoneValidation.valid
 
   const handleSendCode = useCallback(async () => {
-    // 前端校验手机号
-    if (!isPhoneValid) {
+    // 校验手机号
+    if (!canSend) {
       return { success: false, message: phoneValidation.message || '请输入正确的手机号' }
     }
 
     setError(null)
     const result = await authApi.sendCode(phone)
     return result
-  }, [phone, isPhoneValid, phoneValidation.message])
+  }, [phone, canSend, phoneValidation.message])
 
   const handleCodeChange = useCallback((newCode: string[]) => {
     setCode(newCode)
@@ -56,8 +59,8 @@ export function LoginPage({ onLoginSuccess }: LoginPageProps) {
       return
     }
 
-    if (!isPhoneValid) {
-      setError(phoneValidation.message || '请输入正确的手机号')
+    if (!isPhoneFormatValid) {
+      setError('请输入正确的手机号')
       return
     }
 
@@ -88,15 +91,15 @@ export function LoginPage({ onLoginSuccess }: LoginPageProps) {
     } finally {
       setLoading(false)
     }
-  }, [phone, code, onLoginSuccess, isPhoneValid, phoneValidation.message])
+  }, [phone, code, onLoginSuccess, isPhoneFormatValid])
 
   const handleContinueWithOtherDevice = useCallback(() => {
     setShowOtherDeviceWarning(false)
     onLoginSuccess?.()
   }, [onLoginSuccess])
 
-  // 登录按钮是否可用
-  const canLogin = isPhoneValid && code.join('').length === 6 && !loading
+  // 登录按钮: 格式正确 + 验证码完整即可点击
+  const canLogin = isPhoneFormatValid && code.join('').length === 6 && !loading
 
   return (
     <div className="login-page">
@@ -119,14 +122,14 @@ export function LoginPage({ onLoginSuccess }: LoginPageProps) {
               value={code}
               onChange={handleCodeChange}
               onComplete={handleCodeComplete}
-              disabled={loading || !isPhoneValid}
+              disabled={loading || !isPhoneFormatValid}
             />
             <CountdownButton
               initialText="获取验证码"
               countingText="{count}秒后重新获取"
               countdownSeconds={60}
               onClick={handleSendCode}
-              disabled={!isPhoneValid}
+              disabled={!canSend}
               className="send-code-btn"
             />
           </div>
