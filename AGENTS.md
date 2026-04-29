@@ -10,6 +10,7 @@
 
 - 推荐使用 **Bun** 作为包管理器和运行时
 - 降级支持: Node.js (>=18.0.0)
+- Docker 支持: 容器化部署
 
 ```bash
 # 安装依赖
@@ -20,6 +21,26 @@ bun install --filter login-client
 bun install --filter login-server
 bun install --filter login-e2e
 ```
+
+### Docker 部署
+
+使用 Docker 容器化部署，无需本地安装 Bun/Node.js：
+
+```bash
+# 启动所有服务 (Mock 模式)
+docker-compose -f docker/docker-compose.yml up -d
+
+# 查看容器状态
+docker-compose -f docker/docker-compose.yml ps
+
+# 查看日志
+docker-compose -f docker/docker-compose.yml logs -f
+
+# 停止服务
+docker-compose -f docker/docker-compose.yml down
+```
+
+**Docker 要求**: Docker >= 20.10, Docker Compose >= 2.0
 
 ### 项目跳转
 
@@ -168,7 +189,12 @@ exam/
 │   └── tests/
 │       ├── pages/         # 页面对象
 │       ├── fixtures/      # 测试数据
-│       └── utils/        # 测试工具
+│       └── utils/         # 测试工具
+│
+├── docker/                 # Docker 部署配置
+│   ├── docker-compose.yml  # 开发模式配置
+│   ├── docker-compose.dev.yml  # 生产模式配置
+│   └── Dockerfile.*       # 构建镜像
 │
 ├── package.json            # Workspace 配置
 └── AGENTS.md              # 本文件
@@ -277,6 +303,37 @@ bun run test --filter login-client
 bun run build --filter login-server
 ```
 
+### Q: 如何使用 Docker 部署？
+
+A: 使用 Docker Compose：
+
+```bash
+# 开发模式 (Mock API)
+docker-compose -f docker/docker-compose.yml up -d
+
+# 生产模式 (Real API)
+docker-compose -f docker/docker-compose.dev.yml up -d
+
+# 查看状态
+docker-compose -f docker/docker-compose.yml ps
+
+# 查看日志
+docker-compose -f docker/docker-compose.yml logs -f client
+docker-compose -f docker/docker-compose.yml logs -f server
+
+# 停止
+docker-compose -f docker/docker-compose.yml down
+```
+
+### Q: 如何进入 Docker 容器调试？
+
+A: 使用 `docker exec`：
+
+```bash
+docker exec -it phone-login-client sh
+docker exec -it phone-login-server sh
+```
+
 ---
 
 ## 更新记录
@@ -286,6 +343,7 @@ bun run build --filter login-server
 | 2026-04-29 | 1.0.0 | 初始版本 |
 | 2026-04-29 | 1.1.0 | 添加 E2E 测试 |
 | 2026-04-29 | 1.2.0 | 更新为 AGENTS.md 标准格式 |
+| 2026-04-29 | 1.3.0 | 添加 Docker 部署配置 |
 
 ---
 
