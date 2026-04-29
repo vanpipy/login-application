@@ -1,12 +1,12 @@
 # Docker Compose Configuration
-# 手机号登录系统
+# 手机号登录系统 - 开发模式 (支持热重载)
 
 services:
   # 前端服务 (Mock 模式)
   client:
     build:
       context: ../client
-      dockerfile: ../docker/Dockerfile.client
+      dockerfile: ../docker/Dockerfile.client.dev
     container_name: phone-login-client
     ports:
       - "5173:5173"
@@ -19,22 +19,22 @@ services:
     networks:
       - phone-login-network
     healthcheck:
-      test: ["CMD", "curl", "-f", "http://localhost:5173"]
+      test: ["CMD", "curl", "-f", "http://localhost:5173/"]
       interval: 30s
       timeout: 10s
       retries: 3
-      start_period: 10s
+      start_period: 30s
 
   # 后端服务
   server:
     build:
       context: ../server
-      dockerfile: ../docker/Dockerfile.server
+      dockerfile: ../docker/Dockerfile.server.dev
     container_name: phone-login-server
     ports:
       - "3001:3001"
     environment:
-      - NODE_ENV=production
+      - NODE_ENV=development
       - PORT=3001
       - CODE_LENGTH=6
       - CODE_EXPIRE_MINUTES=5
@@ -49,14 +49,12 @@ services:
       - /app/node_modules
     networks:
       - phone-login-network
-    depends_on:
-      - client
     healthcheck:
       test: ["CMD", "curl", "-f", "http://localhost:3001/health"]
       interval: 30s
       timeout: 10s
       retries: 3
-      start_period: 10s
+      start_period: 30s
 
 networks:
   phone-login-network:

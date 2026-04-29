@@ -1,36 +1,60 @@
-# Docker Compose Configuration - Production Mode
-# 使用 Real API 模式 (需要先构建镜像)
+# Docker Compose Configuration - Development Mode
+# 使用源代码挂载，支持热重载
 
 services:
-  # 前端服务 (Real API 模式)
+  # 前端服务 (Mock 模式)
   client:
     build:
       context: ../client
-      dockerfile: ../docker/Dockerfile.client
+      dockerfile: ../docker/Dockerfile.client.dev
     container_name: phone-login-client
     ports:
       - "5173:5173"
     environment:
-      - VITE_USE_MOCK=false
-      - VITE_API_BASE=http://server:3001
+      - VITE_USE_MOCK=true
+      - VITE_API_BASE=http://localhost:3001
+    volumes:
+      - ../client:/app
+      - /app/node_modules
     networks:
       - phone-login-network
-    depends_on:
-      - server
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:5173"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 30s
 
   # 后端服务
   server:
     build:
       context: ../server
-      dockerfile: ../docker/Dockerfile.server
+      dockerfile: ../docker/Dockerfile.server.dev
     container_name: phone-login-server
     ports:
       - "3001:3001"
     environment:
-      - NODE_ENV=production
+      - NODE_ENV=development
       - PORT=3001
+      - CODE_LENGTH=6
+      - CODE_EXPIRE_MINUTES=5
+      - SEND_INTERVAL_SECONDS=60
+      - MAX_ERROR_ATTEMPTS=5
+      - LOCK_DURATION_MINUTES=15
+      - WHITELIST_PHONES=13800010002,13800138000
+      - DEFAULT_USERS=13800010002
+      - DEFAULT_CODE=123456
+    volumes:
+      - ../server:/app
+      - /app/node_modules
     networks:
       - phone-login-network
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:3001/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 30s
 
 networks:
   phone-login-network:
