@@ -1,0 +1,42 @@
+{
+  "name": "phone-login-system",
+  "version": "1.0.0",
+  "private": true,
+  "description": "📱 手机号登录系统 - React + Node.js",
+  "workspaces": [
+    "client",
+    "server",
+    "e2e"
+  ],
+  "scripts": {
+    "dev": "bun run --parallel dev:client dev:server",
+    "dev:client": "cd client && bun run dev",
+    "dev:server": "cd server && bun run dev",
+    "build": "bun run build:client && bun run build:server",
+    "build:client": "cd client && bun run build",
+    "build:server": "cd server && bun run build",
+    "test": "bun run test:client && bun run test:server",
+    "test:client": "cd client && bun run test",
+    "test:server": "cd server && bun run test",
+    "test:watch": "bun run --parallel test:client:watch test:server:watch",
+    "test:client:watch": "cd client && bun run test:watch",
+    "test:server:watch": "cd server && bun run test:watch",
+    "test:e2e": "cd e2e && bun run test",
+    "test:e2e:watch": "cd e2e && bun run test:watch",
+    "test:e2e:ui": "cd e2e && bun run test:ui",
+    "test:all": "bun run test && bun run test:e2e",
+    "lint": "bun run lint:client && bun run lint:server",
+    "lint:client": "cd client && bun run lint",
+    "lint:server": "cd server && bun run lint",
+    "clean": "rm -rf client/dist server/dist e2e/coverage client/node_modules server/node_modules e2e/node_modules"
+  },
+  "devDependencies": {
+    "@types/node": "^20.10.0",
+    "typescript": "^5.3.0"
+  },
+  "engines": {
+    "node": ">=18.0.0",
+    "bun": ">=1.0.0"
+  },
+  "packageManager": "bun@1.0.0"
+}
