@@ -47,24 +47,8 @@ export function LoginPage({ onLoginSuccess }: LoginPageProps) {
     setError(null)
   }, [])
 
-  const handleCodeComplete = useCallback(async (fullCode: string) => {
-    // 验证码输入完成时，如果手机号格式不正确，清空验证码让用户重新输入
-    if (!isPhoneFormatValid) {
-      setError(null)
-      setCode(['', '', '', '', '', ''])
-      return
-    }
-    await handleLogin(fullCode)
-  }, [isPhoneFormatValid, handleLogin])
-
-  const handleLogin = useCallback(async (codeString?: string) => {
-    const codeToVerify = codeString || code.join('')
-    
-    if (codeToVerify.length !== 6) {
-      setError('请输入完整的验证码')
-      return
-    }
-
+  // 登录处理函数
+  const doLogin = useCallback(async (codeToVerify: string) => {
     if (!isPhoneFormatValid) {
       setError('请输入正确的手机号')
       return
@@ -97,7 +81,28 @@ export function LoginPage({ onLoginSuccess }: LoginPageProps) {
     } finally {
       setLoading(false)
     }
-  }, [phone, code, onLoginSuccess, isPhoneFormatValid])
+  }, [phone, isPhoneFormatValid, onLoginSuccess])
+
+  const handleCodeComplete = useCallback(async (fullCode: string) => {
+    // 验证码输入完成时，如果手机号格式不正确，清空验证码让用户重新输入
+    if (!isPhoneFormatValid) {
+      setError(null)
+      setCode(['', '', '', '', '', ''])
+      return
+    }
+    await doLogin(fullCode)
+  }, [isPhoneFormatValid, doLogin])
+
+  const handleLogin = useCallback(async () => {
+    const codeToVerify = code.join('')
+    
+    if (codeToVerify.length !== 6) {
+      setError('请输入完整的验证码')
+      return
+    }
+
+    await doLogin(codeToVerify)
+  }, [code, doLogin])
 
   const handleContinueWithOtherDevice = useCallback(() => {
     setShowOtherDeviceWarning(false)
@@ -145,7 +150,7 @@ export function LoginPage({ onLoginSuccess }: LoginPageProps) {
 
         <button
           className="login-button"
-          onClick={() => handleLogin()}
+          onClick={handleLogin}
           disabled={!canLogin}
         >
           {loading ? '登录中...' : '登录'}
