@@ -46,9 +46,17 @@ exam/
 │   │   └── flows.test.ts         # 完整流程测试
 │   └── package.json
 │
+├── docker/                  # Docker 部署配置
+│   ├── docker-compose.yml   # 开发模式配置
+│   ├── docker-compose.dev.yml  # 生产模式配置
+│   ├── Dockerfile.client    # 前端构建镜像
+│   ├── Dockerfile.server    # 后端构建镜像
+│   └── README.md           # Docker 部署指南
+│
 ├── package.json            # Workspace 根配置
 ├── tsconfig.json           # TypeScript 配置
 ├── .gitignore             # Git 忽略配置
+├── .dockerignore          # Docker 忽略配置
 ├── plan.md                # 执行计划文档
 └── requirements.md        # 需求文档
 ```
@@ -304,6 +312,40 @@ bun run clean            # 清理构建产物
 
 **总测试用例**: 60+ 
 
+## Docker 部署
+
+详细文档请参考 [docker/README.md](./docker/README.md)
+
+### 快速启动
+
+```bash
+# 使用 Docker Compose 启动 (Mock 模式)
+docker-compose -f docker/docker-compose.yml up -d
+
+# 访问 http://localhost:5173
+```
+
+### 访问服务
+
+| 服务 | 地址 | 说明 |
+|------|------|------|
+| 前端 | http://localhost:5173 | Mock 模式 |
+| 后端 | http://localhost:3001 | API 服务 |
+| 健康检查 | http://localhost:3001/health | 服务状态 |
+
+### 常用命令
+
+```bash
+# 查看容器状态
+docker-compose -f docker/docker-compose.yml ps
+
+# 查看日志
+docker-compose -f docker/docker-compose.yml logs -f
+
+# 停止服务
+docker-compose -f docker/docker-compose.yml down
+```
+
 ## 项目规划
 
 详细开发计划请参考 [plan.md](./plan.md)
@@ -313,3 +355,5 @@ bun run clean            # 清理构建产物
 代理开发记录请参考 [AGENTS.md](./AGENTS.md)
 
 E2E 测试指南请参考 [e2e/README.md](./e2e/README.md)
+
+Docker 部署指南请参考 [docker/README.md](./docker/README.md)

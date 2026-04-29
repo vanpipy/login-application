@@ -1,0 +1,37 @@
+# Docker Compose Configuration - Production Mode
+# 使用 Real API 模式
+
+services:
+  # 前端服务 (Real API 模式)
+  client:
+    build:
+      context: ./client
+      dockerfile: ../docker/Dockerfile.client
+    container_name: phone-login-client
+    ports:
+      - "5173:80"
+    environment:
+      - VITE_USE_MOCK=false
+      - VITE_API_BASE=http://server:3001
+    networks:
+      - phone-login-network
+    depends_on:
+      - server
+
+  # 后端服务
+  server:
+    build:
+      context: ./server
+      dockerfile: ../docker/Dockerfile.server
+    container_name: phone-login-server
+    ports:
+      - "3001:3001"
+    environment:
+      - NODE_ENV=production
+      - PORT=3001
+    networks:
+      - phone-login-network
+
+networks:
+  phone-login-network:
+    driver: bridge
