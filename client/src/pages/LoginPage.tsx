@@ -48,8 +48,14 @@ export function LoginPage({ onLoginSuccess }: LoginPageProps) {
   }, [])
 
   const handleCodeComplete = useCallback(async (fullCode: string) => {
+    // 验证码输入完成时，如果手机号格式不正确，清空验证码让用户重新输入
+    if (!isPhoneFormatValid) {
+      setError(null)
+      setCode(['', '', '', '', '', ''])
+      return
+    }
     await handleLogin(fullCode)
-  }, [])
+  }, [isPhoneFormatValid, handleLogin])
 
   const handleLogin = useCallback(async (codeString?: string) => {
     const codeToVerify = codeString || code.join('')
