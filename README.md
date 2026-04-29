@@ -156,23 +156,51 @@ bun run dev:client
 
 ## 环境变量
 
-### Client (.env)
-```env
-VITE_USE_MOCK=true           # 使用 Mock API
-VITE_API_BASE=http://localhost:3001  # Real API 地址
+> ⚠️ **重要**: `.env` 文件包含敏感配置，已被 Git 忽略。请根据 `.env.example` 创建本地配置。
+
+### 快速配置
+
+```bash
+# 复制示例配置
+cp client/.env.example client/.env
+cp server/.env.example server/.env
 ```
 
-### Server (.env)
-```env
-PORT=3001
-CODE_LENGTH=6
-CODE_EXPIRE_MINUTES=5
-SEND_INTERVAL_SECONDS=60
-MAX_ERROR_ATTEMPTS=5
-LOCK_DURATION_MINUTES=15
-WHITELIST_PHONES=13800010002,13800138000
-DEFAULT_USERS=13800010002
-DEFAULT_CODE=123456
+### Client 环境变量 (`client/.env`)
+
+| 变量 | 默认值 | 说明 |
+|------|--------|------|
+| `VITE_USE_MOCK` | `true` | `true`=Mock API, `false`=Real API |
+| `VITE_API_BASE` | `http://localhost:3001` | Real API 基础地址 |
+
+### Server 环境变量 (`server/.env`)
+
+| 变量 | 默认值 | 说明 |
+|------|--------|------|
+| `PORT` | `3001` | 服务端口 |
+| `CODE_LENGTH` | `6` | 验证码长度 |
+| `CODE_EXPIRE_MINUTES` | `5` | 验证码有效期 (分钟) |
+| `SEND_INTERVAL_SECONDS` | `60` | 发送间隔 (秒) |
+| `MAX_ERROR_ATTEMPTS` | `5` | 最大错误次数 |
+| `LOCK_DURATION_MINUTES` | `15` | 锁定时长 (分钟) |
+| `WHITELIST_PHONES` | `13800010002,13800138000` | 白名单手机号 |
+| `DEFAULT_USERS` | `13800010002` | 默认测试用户 |
+| `DEFAULT_CODE` | `123456` | 默认测试验证码 |
+
+### Mock vs Real API
+
+```bash
+# 开发/测试模式 (默认)
+VITE_USE_MOCK=true
+# - 使用前端内置 Mock Server
+# - 无需启动后端服务
+# - 支持白名单校验
+
+# 生产模式
+VITE_USE_MOCK=false
+VITE_API_BASE=http://localhost:3001
+# - 需要启动后端服务
+# - 使用真实后端 API
 ```
 
 ## 技术栈
