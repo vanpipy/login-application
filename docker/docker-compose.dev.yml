@@ -5,7 +5,7 @@ services:
   # 前端服务 (Real API 模式)
   client:
     build:
-      context: ./client
+      context: ../client
       dockerfile: ../docker/Dockerfile.client
     container_name: phone-login-client
     ports:
@@ -21,7 +21,7 @@ services:
   # 后端服务
   server:
     build:
-      context: ./server
+      context: ../server
       dockerfile: ../docker/Dockerfile.server
     container_name: phone-login-server
     ports:

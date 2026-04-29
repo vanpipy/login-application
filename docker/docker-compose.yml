@@ -5,7 +5,7 @@ services:
   # 前端服务 (Mock 模式)
   client:
     build:
-      context: ./client
+      context: ../client
       dockerfile: ../docker/Dockerfile.client
     container_name: phone-login-client
     ports:
@@ -14,7 +14,7 @@ services:
       - VITE_USE_MOCK=true
       - VITE_API_BASE=http://localhost:3001
     volumes:
-      - ./client:/app
+      - ../client:/app
       - /app/node_modules
     networks:
       - phone-login-network
@@ -28,7 +28,7 @@ services:
   # 后端服务
   server:
     build:
-      context: ./server
+      context: ../server
       dockerfile: ../docker/Dockerfile.server
     container_name: phone-login-server
     ports:
@@ -45,7 +45,7 @@ services:
       - DEFAULT_USERS=13800010002
       - DEFAULT_CODE=123456
     volumes:
-      - ./server:/app
+      - ../server:/app
       - /app/node_modules
     networks:
       - phone-login-network
