@@ -5,6 +5,9 @@ FROM oven/bun:1
 
 WORKDIR /app
 
+# Install serve for static file serving
+RUN bun add -g serve
+
 # Copy package files
 COPY package.json bun.lockb* ./
 
@@ -20,5 +23,5 @@ RUN bun run build
 # Expose port
 EXPOSE 5173
 
-# Start command
-CMD ["bun", "x", "serve", "-p", "5173", "./dist"]
+# Start command - serve on port 5173
+CMD ["bun", "x", "serve", "-l", "5173", "./dist"]

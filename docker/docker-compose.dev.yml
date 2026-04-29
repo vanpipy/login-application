@@ -1,5 +1,5 @@
 # Docker Compose Configuration - Production Mode
-# 使用 Real API 模式
+# 使用 Real API 模式 (需要先构建镜像)
 
 services:
   # 前端服务 (Real API 模式)
@@ -9,7 +9,7 @@ services:
       dockerfile: ../docker/Dockerfile.client
     container_name: phone-login-client
     ports:
-      - "5173:80"
+      - "5173:5173"
     environment:
       - VITE_USE_MOCK=false
       - VITE_API_BASE=http://server:3001
